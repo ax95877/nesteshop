@@ -14,11 +14,15 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from './auth/guards/roles.guard.js';
 import { CartModule } from './cart/cart.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
+import { HttpLoggerMiddleware } from './common/middleware/http-logger.middleware.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { UsersModule } from './users/users.module.js';
 let AppModule = class AppModule {
+    configure(consumer) {
+        consumer.apply(HttpLoggerMiddleware).forRoutes('*');
+    }
 };
 AppModule = __decorate([
     Module({
