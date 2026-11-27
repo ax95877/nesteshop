@@ -1,5 +1,31 @@
-node_modules
-# Keep environment variables out of version control
-.env
+# Dependencies
+node_modules/
 
+# Build output
+dist/
+*.tsbuildinfo
+
+# Prisma generated client
 /generated/prisma
+/src/generated/prisma
+
+# Environment variables
+.env
+.env.*.local
+
+# Testing & coverage
+coverage/
+
+# Vercel
+.vercel
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS & IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp

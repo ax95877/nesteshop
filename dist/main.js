@@ -2,7 +2,8 @@ import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module.js';
-async function bootstrap() {
+let cachedHandler;
+async function createApp() {
     const app = await NestFactory.create(AppModule);
     app.setGlobalPrefix('api');
     app.enableCors();
@@ -24,7 +25,22 @@ async function bootstrap() {
             persistAuthorization: true,
         },
     });
+    return app;
+}
+async function getServerlessHandler() {
+    if (!cachedHandler) {
+        const app = await createApp();
+        await app.init();
+        cachedHandler = app.getHttpAdapter().getInstance();
+    }
+    return cachedHandler;
+}
+if (!process.env.VERCEL) {
+    const app = await createApp();
     await app.listen(process.env.PORT ?? 3000);
 }
-await bootstrap();
+export default async function handler(req, res) {
+    const requestHandler = await getServerlessHandler();
+    requestHandler(req, res);
+}
 //# sourceMappingURL=main.js.map
